@@ -75,23 +75,24 @@ claude mcp add --transport http freedom https://api.freedom.com.im/mcp \
 url = "https://api.freedom.com.im/mcp?token=YOUR_FRD_LIVE_TOKEN"
 ```
 
-## 13 Built-In MCP Tools
+## 14 Built-In MCP Tools
 
 | Tool | Title | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `freedom_write_object` | Write Object | Write | Store or overwrite UTF-8 or base64 binary files up to 2 GB |
-| `freedom_append_text` | Append to Object | Append | Append JSONL event lines, logs, or binary chunks without rewriting |
+| `freedom_append_object` | Append to Object | Append | Append JSONL event lines, logs, or binary chunks without rewriting |
 | `freedom_read_object` | Read Object | Read-only | Read text, native image blocks (PNG/JPEG/WEBP), or exact byte-range slices |
 | `freedom_stat_object` | Get Object Metadata | Read-only | Inspect byte size, SHA-256, MIME type, and HTTP 206 URL without downloading |
 | `freedom_list_objects` | List Objects | Read-only | List vault objects with optional prefix filtering and pagination |
 | `freedom_list_vaults` | List Vaults | Read-only | List active vault namespaces with counts and stored totals |
 | `freedom_search_objects` | Search Stored Objects | Read-only | Search file paths and grep inside UTF-8 text, Markdown, JSON, and JSONL logs |
 | `freedom_copy_object` | Copy or Move Object | Write | Server-side copy or rename with zero download/upload bandwidth |
+| `freedom_delete_object` | Delete Object | Destructive | Permanently delete a single stored object and reclaim workspace quota |
+| `freedom_delete_prefix` | Bulk Delete Prefix or Vault | Destructive | Bulk-delete objects under a folder prefix or clear a vault with confirmation |
 | `freedom_mint_scoped_url` | Mint Scoped Stream URL | Write | Mint an expiring, path-scoped read-only HTTP 206 streaming URL |
 | `freedom_revoke_scoped_token` | Revoke Scoped Token | Destructive | Immediately revoke any previously minted sub-token |
-| `freedom_delete_object` | Delete Object | Destructive | Delete a stored object and reclaim workspace quota |
-| `freedom_vault_status` | Get Vault Status | Read-only | Check plan tier, used bytes, quota, and live protocol endpoints |
-| `freedom_upgrade_vault` | Get Vault Upgrade Options | Read-only | Get autonomous MPP (`HTTP 402`) upgrade endpoints for Indie, Swarm, or Scale |
+| `freedom_get_vault_status` | Get Vault Status | Read-only | Check plan tier, used bytes, quota, and live protocol endpoints |
+| `freedom_get_upgrade_options` | Get Upgrade Options | Read-only | Get autonomous MPP (`HTTP 402`) upgrade endpoints for Indie, Swarm, or Scale |
 
 ## Links
 
