@@ -1,7 +1,7 @@
 {
   "name": "freedom-storage",
   "description": "Persistent working storage for Claude and AI agents over MCP: store files up to 2 GB, append JSONL memory logs, stream HTTP 206 video replays, search across vaults, and share expiring scoped URLs.",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "author": {
     "name": "Freedom",
     "email": "hello@freedom.com.im",
@@ -12,7 +12,6 @@
   "supportUrl": "https://freedom.com.im/console",
   "privacyPolicyUrl": "https://freedom.com.im/privacy-policy",
   "termsOfServiceUrl": "https://freedom.com.im/terms-of-service",
-  "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/CuriAtore/freedom-mcp",
   "license": "MIT",
   "keywords": [
