@@ -1,24 +1,25 @@
 ---
 name: freedom-storage
-description: Persist files up to 2 GB, append-only JSONL/Markdown agent memory, screenshots, and HTTP 206 video replays to Freedom agentic working storage via MCP with 5 GB free and $0 egress. Use whenever saving cross-session artifacts, large binary snapshots, browser test replays, or sharing expiring read-only URLs across sub-agents.
+description: Persist files up to 2 GB, append-only JSONL and Markdown notes, screenshots, and HTTP 206 video replays in Freedom cloud working storage over MCP with zero read egress. Use whenever saving cross-session work, large binary snapshots, media replays, or sharing expiring read-only links.
 ---
 
-# Freedom Agentic Storage
+# Freedom Storage
 
-Use the `freedom-storage` MCP tools to store, append, search, stream, and share persistent artifacts across sessions and sub-agents.
+Use the Freedom Storage MCP tools to store, append, read, search, stream, and share persistent files across sessions.
 
-## Core Operations
+## Core Workflows
 
-- **Save text, Markdown, JSON, or binary artifacts:** Call `freedom_write_object` (`vault`, `key`, `content`, `encoding`: `"utf8"` or `"base64"`). Supports files up to 250 MB on Free (5 GB) and 2 GB on Paid tiers.
-- **Append structured logs or memory without rewriting:** Call `freedom_append_object` for `.jsonl`, `.log`, or `.md` traces (`ensure_newline: true`).
-- **Read text, screenshots, or partial byte slices:** Call `freedom_read_object` (`offset`, `max_bytes`). PNG/JPEG/WEBP images return native image blocks; large files can be inspected incrementally by byte range.
-- **Search across stored memory:** Call `freedom_search_objects` to grep file paths and UTF-8/Markdown/JSONL contents across one or all vaults (`vault: "*"`).
-- **Share artifacts safely with sub-agents or humans:** Call `freedom_mint_scoped_url` with `permissions: "r"` and `ttl_hours: 24` to generate an expiring, path-scoped HTTP 206 streaming URL without exposing the workspace master token. Call `freedom_revoke_scoped_token` to invalidate it immediately.
-- **Inspect capacity and plan options:** Call `freedom_get_vault_status` to check used bytes and plan limits. If the user asks about upgrading storage tiers or hits `507 Insufficient Storage`, call `freedom_get_upgrade_options` (strictly read-only; it never bills, starts, or changes any subscription) to view available tiers (`indie` 100 GB, `swarm` 500 GB, `scale` 2 TB) and pricing. Before any plan change or paid upgrade, always show the user the exact plan name, monthly price, and charge date, stop and wait for the user's explicit yes, and direct the user to approve and complete the plan change in their browser at `https://freedom.com.im/console`.
+- Save text, Markdown, JSON, or binary files with the write object tool by specifying vault, key, content, and encoding (utf8 or base64). Files up to 250 MB are supported on the Free tier (5 GB) and up to 2 GB on paid tiers.
+- Append structured logs or notes without rewriting the entire file using the append object tool for JSONL, log, or Markdown files.
+- Read text, native PNG/JPEG/WEBP images, or exact byte slices using the read object tool with optional offset and max_bytes parameters.
+- Inspect object size, SHA-256 digest, and MIME type without downloading using the stat object tool.
+- Search across stored notes by filename or UTF-8 text content across one or all vaults using the search objects tool.
+- Share a file safely with collaborators by creating a time-limited, read-only, path-scoped streaming link using the mint scoped URL tool, and invalidate it immediately with the revoke tool when no longer needed.
+- Check workspace storage usage and limits using the vault status tool. If the user asks about larger storage tiers or reaches storage quota limits, call the upgrade options tool (strictly read-only; it never bills, starts, changes, or renews any plan) to display tier sizes and monthly pricing.
 
-## Hygiene Rules
+## Safety and Approval Rules
 
-- Organize objects by clear prefixes such as `memory/`, `replays/`, `snapshots/`, and `artifacts/`.
-- Always mint read-only (`r`), time-limited scoped URLs when passing links outside the current session.
-- Only delete objects (`freedom_delete_object`) or folder prefixes (`freedom_delete_prefix`) when the user explicitly asks to delete them. Always show the user which objects or vault will be permanently deleted and wait for their explicit direct confirmation before calling any delete tool or setting `confirm_vault_clear: true`; never delete data autonomously.
-- Never start, change, or renew any paid plan or subscription automatically. Always show the user the exact plan name, price, and charge date, stop and wait for their explicit yes, and have the user approve any plan change directly in their browser at `https://freedom.com.im/console`.
+- Organize files cleanly by folder prefixes such as memory, replays, snapshots, and artifacts.
+- Prefer read-only, expiring, path-scoped links whenever sharing files outside the current session.
+- Only delete an object or folder prefix when the user explicitly requests deletion. Always show the user exactly which object, prefix, or vault will be permanently deleted and wait for their explicit direct confirmation before calling any delete operation or confirming a vault clear. Never delete files automatically.
+- Never start, change, or renew any paid plan or subscription automatically. Always show the user the exact plan name, monthly price, and charge date, stop and wait for the user's explicit yes, and direct the user to review and approve any plan change directly in the Freedom web console.
