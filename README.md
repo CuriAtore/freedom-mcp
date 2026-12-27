@@ -1,6 +1,7 @@
 # Freedom Agentic Storage MCP Server
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-im.com.freedom%2Fstorage-111117?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=im.com.freedom)
+[![Freedom Agentic Storage MCP connector - tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/im.com.freedom.api/freedom-agentic-storage/badges/score.svg)](https://glama.ai/mcp/connectors/im.com.freedom.api/freedom-agentic-storage)
 [![License: MIT](https://img.shields.io/badge/License-MIT-111117?style=flat-square)](LICENSE)
 
 **Freedom** ([freedom.com.im](https://freedom.com.im)) is persistent working storage built for autonomous AI agents, coding assistants, and multi-agent swarms.
