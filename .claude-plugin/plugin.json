@@ -1,7 +1,7 @@
 {
   "name": "freedom-storage",
   "description": "Persistent working storage for Claude and AI agents over MCP: store files up to 2 GB, append JSONL memory logs, stream HTTP 206 video replays, search across vaults, and share expiring scoped URLs.",
-  "version": "1.5.5",
+  "version": "1.5.6",
   "author": {
     "name": "Freedom",
     "email": "hello@freedom.com.im",

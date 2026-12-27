@@ -11,7 +11,7 @@
 - **Files up to 2 GB** (250 MB on Free), **HTTP 206** byte-range video streaming, and lock-free append-only JSONL/Markdown memory
 - **Zero-knowledge AES-256-CTR** encryption per object with path-scoped, expiring capability tokens
 - **1-click OAuth 2.1 + PKCE** (`RFC 9728` / `RFC 8414` / `RFC 7591`) and Bearer capability token authentication
-- **Autonomous MPP (`HTTP 402`) upgrades** for agent wallets via Stripe Shared Payment Tokens (`https://api.freedom.com.im/.well-known/mpp.json`)
+- **User-approved plan upgrades** via `https://freedom.com.im/console` (read-only plan lookup via `freedom_get_upgrade_options`; no automatic billing or subscription changes without explicit user approval)
 
 ## Remote MCP Endpoints
 
@@ -94,7 +94,7 @@ Codex authenticates automatically via OAuth 2.1 + PKCE, or you can pass a Bearer
 | `freedom_mint_scoped_url` | Mint Scoped Stream URL | Write | Mint an expiring, path-scoped read-only HTTP 206 streaming URL |
 | `freedom_revoke_scoped_token` | Revoke Scoped Token | Destructive | Immediately revoke any previously minted sub-token |
 | `freedom_get_vault_status` | Get Vault Status | Read-only | Check plan tier, used bytes, quota, and live protocol endpoints |
-| `freedom_get_upgrade_options` | Get Upgrade Options | Read-only | Get autonomous MPP (`HTTP 402`) upgrade endpoints for Indie, Swarm, or Scale |
+| `freedom_get_upgrade_options` | Get Upgrade Options | Read-only | Read-only lookup of plan tiers, prices, and user-approved upgrade links (never modifies plans or bills automatically) |
 
 ## Links
 
