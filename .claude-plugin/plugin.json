@@ -8,6 +8,7 @@
     "url": "https://freedom.com.im"
   },
   "homepage": "https://freedom.com.im",
+  "privacyPolicyUrl": "https://freedom.com.im/privacy-policy",
   "repository": "https://github.com/CuriAtore/freedom-mcp",
   "license": "MIT",
   "keywords": [
