@@ -1,0 +1,18 @@
+{
+  "name": "freedom-storage",
+  "displayName": "Freedom Storage",
+  "version": "1.4.1",
+  "description": "Persistent working storage for AI agents over MCP: store files up to 2 GB, append JSONL memory logs, stream HTTP 206 video replays, and mint scoped share links with 5 GB free and $0 egress.",
+  "author": {
+    "name": "Freedom",
+    "url": "https://freedom.com.im"
+  },
+  "homepage": "https://freedom.com.im",
+  "repository": "https://github.com/CuriAtore/freedom-mcp",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check my Freedom vault quota and list all stored artifacts",
+    "Save a checkpoint summary of this workspace to memory/checkpoint.md in Freedom",
+    "Mint a 24-hour read-only HTTP 206 stream URL for my latest replay artifact"
+  ]
+}
