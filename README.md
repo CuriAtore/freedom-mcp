@@ -72,8 +72,10 @@ claude mcp add --transport http freedom https://api.freedom.com.im/mcp \
 
 ```toml
 [mcp_servers.freedom]
-url = "https://api.freedom.com.im/mcp?token=YOUR_FRD_LIVE_TOKEN"
+url = "https://api.freedom.com.im/mcp"
 ```
+
+Codex authenticates automatically via OAuth 2.1 + PKCE, or you can pass a Bearer token via `http_headers` (`Authorization = "Bearer YOUR_FRD_LIVE_TOKEN"`). Never embed tokens in query strings.
 
 ## 14 Built-In MCP Tools
 

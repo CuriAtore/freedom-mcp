@@ -1,7 +1,7 @@
 {
   "name": "freedom-storage",
   "displayName": "Freedom Storage",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Persistent working storage for AI agents over MCP: store files up to 2 GB, append JSONL memory logs, stream HTTP 206 video replays, and mint scoped share links with 5 GB free and $0 egress.",
   "author": {
     "name": "Freedom",

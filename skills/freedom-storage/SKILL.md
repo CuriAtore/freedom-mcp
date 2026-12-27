@@ -20,5 +20,4 @@ Use the `freedom-storage` MCP tools to store, append, search, stream, and share 
 
 - Organize objects by clear prefixes such as `memory/`, `replays/`, `snapshots/`, and `artifacts/`.
 - Always mint read-only (`r`), time-limited scoped URLs when passing links outside the current session.
-- Delete temporary scratch artifacts with `freedom_delete_object` or clean up entire temporary folders with `freedom_delete_prefix` once no longer needed to reclaim workspace quota.
-- Before calling `freedom_delete_prefix` with an empty prefix (`confirm_vault_clear: true`) to clear an entire vault, always show the user which vault will be permanently deleted and wait for their explicit confirmation; never set `confirm_vault_clear: true` autonomously.
+- Only delete objects (`freedom_delete_object`) or folder prefixes (`freedom_delete_prefix`) when the user explicitly asks to delete them. Always show the user which objects or vault will be permanently deleted and wait for their explicit direct confirmation before calling any delete tool or setting `confirm_vault_clear: true`; never delete data autonomously.
