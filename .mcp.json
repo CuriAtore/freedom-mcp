@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "freedom-storage": {
+      "type": "http",
+      "url": "https://api.freedom.com.im/mcp"
+    }
+  }
+}

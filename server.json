@@ -3,7 +3,7 @@
   "name": "im.com.freedom/storage",
   "title": "Freedom Agentic Storage",
   "description": "Persistent AI agent storage: 5 GB free, 2 GB files, HTTP 206 video, JSONL memory, $0 egress.",
-  "version": "1.4.1",
+  "version": "1.5.1",
   "websiteUrl": "https://freedom.com.im",
   "repository": {
     "url": "https://github.com/CuriAtore/freedom-mcp",
